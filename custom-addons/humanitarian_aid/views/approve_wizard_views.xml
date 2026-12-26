@@ -1,0 +1,29 @@
+<odoo>
+    <record id="view_approve_wizard_form" model="ir.ui.view">
+        <field name="name">humanitarian.approve.wizard.form</field>
+        <field name="model">humanitarian.approve.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="request_ids" widget="many2many_tags"/>
+                    <field name="comment"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Схвалити"
+                            class="btn-primary"/>
+                    <button string="Скасувати" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_approve_wizard" model="ir.actions.act_window">
+        <field name="name">Схвалити заявки</field>
+        <field name="res_model">humanitarian.approve.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_humanitarian_request"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('group_humanitarian_coordinator'))]"/>
+    </record>
+</odoo>

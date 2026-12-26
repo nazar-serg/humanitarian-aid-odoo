@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_stock_move_list" model="ir.ui.view">
+        <field name="name">humanitarian.stock.move.list</field>
+        <field name="model">humanitarian.stock.move</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="move_type"/>
+                <field name="quantity"/>
+                <field name="request_id"/>
+                <field name="user_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_stock_move_search" model="ir.ui.view">
+        <field name="name">humanitarian.stock.move.search</field>
+        <field name="model">humanitarian.stock.move</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="request_id"/>
+                <filter name="f_out" string="Видача" domain="[('move_type', '=', 'out')]"/>
+                <filter name="f_in" string="Повернення" domain="[('move_type', '=', 'in')]"/>
+                <group>
+                    <filter name="by_product" string="Товар" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_stock_move" model="ir.actions.act_window">
+        <field name="name">Історія руху</field>
+        <field name="res_model">humanitarian.stock.move</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_stock_move"
+              name="Історія руху"
+              parent="menu_humanitarian_root"
+              action="action_stock_move"
+              sequence="30"/>
+
+</odoo>

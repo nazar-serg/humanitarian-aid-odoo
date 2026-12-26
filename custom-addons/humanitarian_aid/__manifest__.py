@@ -1,0 +1,22 @@
+{
+    'name': 'Гуманітарна допомога',
+    'version': '1.0',
+    'summary': 'Гуманітарна допомога',
+    'author': 'Nazarenko Sergii',
+    'category': 'Humanitarian',
+    'depends': ['base', 'mail'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/sequence.xml',
+        'views/aid_request_views.xml',
+        'views/aid_product_views.xml',
+        'views/approve_wizard_views.xml',
+        'views/stock_move_views.xml',
+        'views/delivery_act_report.xml',
+        'views/res_partner_views.xml',
+    ],
+    'application': True,
+    'installable': True,
+    'license': 'LGPL-3',
+}

@@ -1,0 +1,10 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_humanitarian_request" model="ir.sequence">
+            <field name="name">Заявка на допомогу</field>
+            <field name="code">humanitarian.request</field>
+            <field name="prefix">HA-</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>

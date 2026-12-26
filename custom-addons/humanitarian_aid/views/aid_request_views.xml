@@ -1,0 +1,118 @@
+<odoo>
+    <record id="view_aid_request_list" model="ir.ui.view">
+        <field name="name">humanitarian.request.list</field>
+        <field name="model">humanitarian.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="number"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="beneficiary_id"/>
+                <field name="request_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_aid_request_form" model="ir.ui.view">
+        <field name="name">humanitarian.request.form</field>
+        <field name="model">humanitarian.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Схвалити"
+                            class="btn-primary" invisible="state != 'draft'"
+                            groups="humanitarian_aid.group_humanitarian_coordinator"/>
+                    <button name="action_deliver" type="object" string="Видати"
+                            class="btn-primary" invisible="state != 'approved'"
+                            groups="humanitarian_aid.group_humanitarian_issuer"/>
+                    <button name="action_reset" type="object" string="Скинути"
+                            class="btn-secondary" invisible="state == 'draft'"
+                            groups="humanitarian_aid.group_humanitarian_issuer,humanitarian_aid.group_humanitarian_coordinator"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approved,delivered"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="beneficiary_id" domain="[('is_beneficiary', '=', True)]"/>
+                        <field name="request_date"/>
+                        <field name="state" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                        <field name="total_quantity"/>
+                        <field name="lines_count"/>
+                        <field name="delivered_by" invisible="state != 'delivered'"/>
+                        <field name="delivered_date" invisible="state != 'delivered'"/>
+                    </group>
+                    <notebook>
+                        <page string="Рядки заявки">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="product_name" optional="hide"/>
+                                    <field name="quantity"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_humanitarian_request_search" model="ir.ui.view">
+        <field name="name">humanitarian.request.search</field>
+        <field name="model">humanitarian.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="number"/>
+                <field name="name"/>
+                <field name="beneficiary_id"/>
+
+                <filter name="draft" string="Чернетка"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="approved" string="Схвалено" domain="[('state', '=', 'approved')]"/>
+                <filter name="delivered" string="Видано" domain="[('state', '=', 'delivered')]"/>
+
+                <group string="Групувати за">
+                    <filter name="group_state" string="Статус"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_aid_request_kanban" model="ir.ui.view">
+        <field name="name">humanitarian.request.kanban</field>
+        <field name="model">humanitarian.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false"
+                    group_create="false" group_edit="false" group_delete="false">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="number" class="fw-bold"/>
+                        <field name="name"/>
+                        <field name="beneficiary_id"/>
+                        <div>Кількість:
+                            <field name="total_quantity"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_aid_request" model="ir.actions.act_window">
+        <field name="name">Заявки на допомогу</field>
+        <field name="res_model">humanitarian.request</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <menuitem id="menu_humanitarian_root" name="Гуманітарна допомога"/>
+    <menuitem id="menu_aid_request" name="Заявки" parent="menu_humanitarian_root"
+              action="action_aid_request"/>
+</odoo>

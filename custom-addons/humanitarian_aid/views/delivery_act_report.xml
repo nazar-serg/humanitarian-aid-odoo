@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_delivery_act" model="ir.actions.report">
+        <field name="name">Акт видачі</field>
+        <field name="model">humanitarian.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">humanitarian_aid.report_delivery_act</field>
+        <field name="report_file">humanitarian_aid.report_delivery_act</field>
+        <field name="print_report_name">'Акт_' + (object.number or 'заявка')</field>
+        <field name="binding_model_id" ref="model_humanitarian_request"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_delivery_act">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Акт видачі допомоги № <span t-field="o.number"/></h2>
+
+                        <p>Заявка: <span t-field="o.name"/></p>
+                        <p>Отримувач: <span t-field="o.beneficiary_id"/></p>
+                        <p>Дата заявки: <span t-field="o.request_date"/></p>
+
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Товар</th>
+                                    <th class="text-end">Кількість</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><span t-field="line.product_id.name"/></td>
+                                    <td class="text-end"><span t-field="line.quantity"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p t-if="o.delivered_by">
+                            Видав: <span t-field="o.delivered_by"/>,
+                            <span t-field="o.delivered_date"/>
+                        </p>
+
+                        <p style="margin-top: 60px;">Підпис отримувача: ______________________</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
